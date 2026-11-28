@@ -129,6 +129,21 @@ transform:translateY(-150px) scale(1.4);
 }
 
 }
+.snowflake{
+position:fixed;
+top:-20px;
+color:white;
+user-select:none;
+pointer-events:none;
+animation:snowfall linear infinite;
+z-index:1;
+}
+
+@keyframes snowfall{
+to{
+transform:translateY(110vh);
+}
+}
 
 </style>
 </head>
@@ -298,6 +313,29 @@ modal.style.display = "none";
 }
 
 };
+for(let i=0;i<35;i++){
+
+const snow=document.createElement("div");
+
+snow.className="snowflake";
+
+const flakes=["❄","❅","❆"];
+
+snow.innerHTML=
+flakes[Math.floor(Math.random()*flakes.length)];
+
+snow.style.left=Math.random()*100+"vw";
+
+snow.style.fontSize=(10+Math.random()*25)+"px";
+
+snow.style.animationDuration=
+(5+Math.random()*10)+"s";
+
+snow.style.opacity=Math.random();
+
+document.body.appendChild(snow);
+
+}
 
 </script>
 
